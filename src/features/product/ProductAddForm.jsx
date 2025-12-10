@@ -1,4 +1,5 @@
 import { useActionState } from 'react';
+import { AddProduct } from '../../services/product.service';
 
  const initialState = {
     message :null
@@ -8,8 +9,20 @@ export default function ProductAddForm() {
   
 
     const addAction = async (state, formData) => {
-        return state;
+        // recup les données du form
+        const productToAdd = Object.fromEntries(formData.entries());
+        try{
+// appel le service pr faire la requete
+        const result = await AddProduct(productToAdd);
+
+        //modification du state après la requete
+        return {message : `Nouveau produit ajouté avec l'id ${result.id}`};
     }
+    catch {
+        return {message : `erreur ajout du produit ${result.id}`};
+    }
+        }
+        
 const [state, handleAdd, isPending] = useActionState(addAction, initialState);
     
     return (
